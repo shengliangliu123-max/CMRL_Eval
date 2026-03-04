@@ -1,0 +1,107 @@
+# =============================================
+# Python
+# =============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# =============================================
+# Virtual Environments
+# =============================================
+venv/
+env/
+.venv/
+.conda/
+
+# =============================================
+# IDE / Editor
+# =============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# =============================================
+# Environment & Secrets
+# =============================================
+.env
+.env.local
+*.pem
+*.key
+
+# =============================================
+# Model Weights (too large for git)
+# =============================================
+Qwen3-1.7B/
+medgemma-4b-it/
+moondream-2b-medvqa/
+LLaVA-Med/
+
+# =============================================
+# Dataset (large binary files)
+# =============================================
+dataset/
+*.arrow
+*.parquet
+
+# =============================================
+# HuggingFace Cache
+# =============================================
+hf_cache/
+.cache/
+huggingface/
+
+# =============================================
+# Evaluation Outputs & Logs
+# (keep scripts, exclude results — regeneratable)
+# =============================================
+eval_binary_test/
+eval_openended_test/
+eval_outputs/
+eval_results/
+*.log
+*.jsonl
+
+# =============================================
+# Benchmark Results (CSV — regeneratable)
+# =============================================
+*_partial.csv
+*_final.csv
+benchmark_*.csv
+multi_model_benchmark_*.csv
+
+# =============================================
+# Temporary / Scratch Files
+# =============================================
+_inspect_vqa*.py
+analyze_results.py
+unified_evaluation.py
+run_server.sh
+convert_to_llava_med_infer.py
+chest.jpg
+*.tmp
+*.bak
+
+# =============================================
+# Jupyter Notebook Checkpoints
+# =============================================
+.ipynb_checkpoints/
+
+# =============================================
+# PyTorch / CUDA
+# =============================================
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.gguf
