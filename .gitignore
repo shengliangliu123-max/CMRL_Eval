@@ -105,3 +105,18 @@ chest.jpg
 *.safetensors
 *.onnx
 *.gguf
+
+# common large / run artifacts (also apply inside cmrl/)
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+outputs/
+checkpoints/
+logs/
+wandb/
+runs/
+dataset/
+datasets/
+data/

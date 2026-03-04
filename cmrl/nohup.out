@@ -1,0 +1,59 @@
+INFO:numexpr.utils:Note: NumExpr detected 20 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+INFO:numexpr.utils:NumExpr defaulting to 16 threads.
+INFO:faiss.loader:Loading faiss.
+INFO:faiss.loader:Successfully loaded faiss.
+Loading dataset from /data1/CMRL/dataset/vqa-rad_saved ...
+Total test samples: 451, Open-ended: 200
+Loading LLM: /data1/CMRL/cmrl/Qwen3-1.7B ...
+2026-03-04 16:17:24,898 [INFO] backend.agents.llm_interface: [TransformersLLM] Loading tokenizer from /data1/CMRL/cmrl/Qwen3-1.7B
+2026-03-04 16:17:26,780 [INFO] backend.agents.llm_interface: [TransformersLLM] Loading model (dtype=torch.float16) ...
+`torch_dtype` is deprecated! Use `dtype` instead!
+2026-03-04 16:17:27,816 [INFO] accelerate.utils.modeling: We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:   0%|          | 0/2 [00:04<?, ?it/s]
+Traceback (most recent call last):
+  File "/data1/CMRL/cmrl/scripts/eval_openended_cmrl_test.py", line 568, in <module>
+    asyncio.run(main())
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+    self.run_forever()
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+    self._run_once()
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/base_events.py", line 1936, in _run_once
+    handle._run()
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/data1/CMRL/cmrl/scripts/eval_openended_cmrl_test.py", line 461, in main
+    llm_interface = TransformersLLMInterface(args.hf_model_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/CMRL/cmrl/backend/agents/llm_interface.py", line 79, in __init__
+    self.model = AutoModelForCausalLM.from_pretrained(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/transformers/modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/transformers/modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/transformers/modeling_utils.py", line 5468, in _load_pretrained_model
+    _error_msgs, disk_offload_index = load_shard_file(args)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/transformers/modeling_utils.py", line 843, in load_shard_file
+    disk_offload_index = _load_state_dict_into_meta_model(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/site-packages/transformers/modeling_utils.py", line 750, in _load_state_dict_into_meta_model
+    param = param.to(casting_dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/anaconda3/envs/cmrl/lib/python3.11/asyncio/runners.py", line 157, in _on_sigint
+    raise KeyboardInterrupt()
+KeyboardInterrupt
